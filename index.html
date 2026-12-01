@@ -1,36 +1,1531 @@
-<!doctype html>
-<html lang="zh-Hans">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="三件浏览器交互艺术作品。">
-<title>数字艺术作品集</title>
-<style>
-:root{color-scheme:dark;background:#141616;color:#ecece4;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0}
-main{width:min(100% - 3rem,60rem);margin:auto;padding:clamp(3rem,9vw,7rem) 0}
-h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;font-weight:500}
-h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:1.08;margin:0 0 2.75rem}
-article{border-top:1px solid #4e5551;display:grid;grid-template-columns:2fr 3fr;gap:2rem;padding:2rem 0}
-article:last-child{border-bottom:1px solid #4e5551}
-h2{margin:0;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
-p{margin:0 0 .8rem;line-height:1.75;color:#cccfc8}
-a{color:#d2ec9f;text-underline-offset:.3em}
-a:focus-visible{outline:2px solid;outline-offset:5px}
-@media(max-width:42rem){article{grid-template-columns:1fr;gap:.75rem}}
-</style>
-<main>
-<h1>数字艺术作品集</h1>
-<article>
-<h2>粒子 · PARTICLE</h2>
-<div><p>一座可操控的星尘实验场。粒子在七种形态之间聚散，观众可以用指针扰动粒子、输入文字、导入图片，或让粒子随声音变化。星空摄影从互动舞台延伸到图像档案与画廊。</p><p>点击舞台上的形态控件，或双击舞台切换形态。</p><a href="./particle.html" aria-label="体验 粒子 · PARTICLE">在线体验 <span aria-hidden="true">↗</span></a></div>
-</article>
-<article>
-<h2>風化 · Erosion</h2>
-<div><p>一件关于时间如何改写痕迹的交互作品。风、沙、水、石与遗忘通过粒子运动逐幕展开。观众可以写下一段短句，看字迹散成尘粒，也可以在拓印中留下另一种痕迹。</p><p>沿右侧章节导航进入各幕，在「寫」中输入短句，在「拓」中尝试拓印。</p><a href="./erosion.html" aria-label="体验 風化 · Erosion">在线体验 <span aria-hidden="true">↗</span></a></div>
-</article>
-<article>
-<h2>AETHERIA 2026</h2>
-<div><p>一个以光影与动态建筑为主题的概念双年展。页面把混凝土、玻璃、折射与环境声编排成一条线上观展动线，串联六座主题展馆、光学控制台和可交互的 3D 通行证。</p><p>滚动浏览展馆，再试着调节控制台的色温与光束角度。</p><a href="./aetheria.html" aria-label="体验 AETHERIA 2026">在线体验 <span aria-hidden="true">↗</span></a></div>
-</article>
-</main>
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh" data-active="particle">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="光、塵與建築——三件瀏覽器互動藝術作品。" />
+  <title>光、塵與建築</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #060608;
+      --ink-bone: #f5f0e8;
+      --ink-soft: rgba(245, 240, 232, 0.78);
+
+      --accent: #ff3b1f;
+      --accent-soft: rgba(255, 59, 31, 0.28);
+      --aura-a: rgba(255, 59, 31, 0.22);
+      --aura-b: rgba(84, 112, 220, 0.14);
+
+      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+      --font-display-en: 'Syne', sans-serif;
+      --font-serif-zh: 'Noto Serif TC', 'Songti TC', serif;
+
+      --ease-museum: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    html[data-active="particle"] {
+      --accent: #ff3b1f;
+      --accent-soft: rgba(255, 59, 31, 0.3);
+      --aura-a: rgba(255, 59, 31, 0.24);
+      --aura-b: rgba(74, 110, 224, 0.16);
+    }
+
+    html[data-active="erosion"] {
+      --accent: #d46a4e;
+      --accent-soft: rgba(212, 106, 78, 0.26);
+      --aura-a: rgba(226, 212, 180, 0.16);
+      --aura-b: rgba(176, 82, 58, 0.2);
+    }
+
+    html[data-active="aetheria"] {
+      --accent: #ff6e38;
+      --accent-soft: rgba(255, 110, 56, 0.28);
+      --aura-a: rgba(255, 110, 56, 0.22);
+      --aura-b: rgba(132, 226, 242, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg-void);
+      color: var(--ink-bone);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      position: relative;
+      min-height: 100svh;
+      background: var(--bg-void);
+      color: var(--ink-bone);
+      overflow-x: clip;
+      font-family: var(--font-serif-zh);
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #060608;
+    }
+
+    /* Full-bleed living generative field */
+    #ambientStage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Turrell atmospheric color-field wash */
+    .atmosphere-wash {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(60vw 56vh at var(--aura-x, 22%) 20%, var(--aura-a), transparent 70%),
+        radial-gradient(54vw 62vh at var(--aura-x2, 82%) 82%, var(--aura-b), transparent 72%),
+        radial-gradient(125vw 95vh at 50% 50%, transparent 44%, rgba(3, 3, 5, 0.78) 100%);
+      transition: background 1.1s var(--ease-museum);
+    }
+
+    html[data-active="particle"] .atmosphere-wash { --aura-x: 24%; --aura-x2: 80%; }
+    html[data-active="erosion"] .atmosphere-wash { --aura-x: 50%; --aura-x2: 50%; }
+    html[data-active="aetheria"] .atmosphere-wash { --aura-x: 78%; --aura-x2: 26%; }
+
+    /* Tactile analog film grain */
+    .film-grain {
+      position: fixed;
+      inset: -10%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Exhibition viewport frame */
+    .gallery-shell {
+      position: relative;
+      z-index: 5;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(1.25rem, 2.4vw, 2.1rem) clamp(1.4rem, 3.2vw, 3.4rem) clamp(1.15rem, 2vw, 1.75rem);
+      gap: clamp(0.95rem, 1.8vh, 1.65rem);
+    }
+
+    /* Ultra-clean floating header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      user-select: none;
+    }
+
+    .aperture-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 240, 232, 0.3);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px var(--accent-soft);
+      transition: box-shadow 0.8s var(--ease-museum), border-color 0.8s var(--ease-museum);
+    }
+
+    .aperture-ring::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: background 0.8s var(--ease-museum);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif-zh);
+      font-weight: 400;
+      font-size: clamp(0.92rem, 1.1vw, 1.04rem);
+      letter-spacing: 0.28em;
+      color: rgba(245, 240, 232, 0.86);
+    }
+
+    html[data-lang="en"] .brand-title {
+      font-family: var(--font-display-en);
+      font-weight: 600;
+      font-size: clamp(0.74rem, 0.9vw, 0.84rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .pill-btn {
+      appearance: none;
+      background: rgba(245, 240, 232, 0.05);
+      color: rgba(245, 240, 232, 0.82);
+      border: 1px solid rgba(245, 240, 232, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 999px;
+      height: 36px;
+      padding: 0 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-serif-zh);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: color 0.4s var(--ease-museum), border-color 0.4s var(--ease-museum), background 0.4s var(--ease-museum);
+    }
+
+    html[data-lang="en"] .pill-btn {
+      font-family: var(--font-display-en);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+    }
+
+    .pill-btn:hover,
+    .pill-btn:focus-visible {
+      color: #ffffff;
+      border-color: rgba(245, 240, 232, 0.42);
+      background: rgba(245, 240, 232, 0.12);
+      outline: none;
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      color: #ffffff;
+      border-color: var(--accent);
+      background: rgba(245, 240, 232, 0.1);
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 11px;
+    }
+
+    .sound-bars span {
+      width: 1.5px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.35s ease;
+    }
+
+    .pill-btn[aria-pressed="true"] .sound-bars span {
+      background: var(--accent);
+      animation: eqPulse 1.15s var(--ease-breath) infinite alternate;
+    }
+    .pill-btn[aria-pressed="true"] .sound-bars span:nth-child(2) { animation-delay: 0.22s; }
+    .pill-btn[aria-pressed="true"] .sound-bars span:nth-child(3) { animation-delay: 0.44s; }
+
+    @keyframes eqPulse {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(245, 240, 232, 0.05);
+      border: 1px solid rgba(245, 240, 232, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      height: 36px;
+    }
+
+    .lang-opt {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(245, 240, 232, 0.56);
+      font-family: var(--font-display-en);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      padding: 0 0.82rem;
+      height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.35s var(--ease-museum), background 0.35s var(--ease-museum);
+    }
+
+    .lang-opt[data-set-lang="zh"] {
+      font-family: var(--font-serif-zh);
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    .lang-opt:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .lang-opt.is-current {
+      background: rgba(245, 240, 232, 0.2);
+      color: #ffffff;
+    }
+
+    .lang-opt:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Sculptural Triptych Stage — Strong Focal Hierarchy */
+    .triptych-stage {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(0.85rem, 1.6vw, 1.55rem);
+      min-height: clamp(480px, 73vh, 790px);
+      width: 100%;
+    }
+
+    .work-portal {
+      position: relative;
+      flex: 0.82 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 20px;
+      overflow: hidden;
+      isolation: isolate;
+      background: #0a0a0c;
+      transform: scale(0.985);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.54),
+        inset 0 0 0 1px rgba(245, 240, 232, 0.08);
+      transition:
+        flex-grow 0.9s var(--ease-museum),
+        transform 0.9s var(--ease-museum),
+        box-shadow 0.9s var(--ease-museum),
+        filter 0.85s var(--ease-museum);
+      will-change: flex-grow, transform;
+    }
+
+    .work-portal:not(.is-active) {
+      filter: saturate(0.45) brightness(0.6);
+    }
+
+    .work-portal.is-active {
+      flex-grow: 2.42;
+      transform: scale(1);
+      filter: saturate(1.06) brightness(1);
+      box-shadow:
+        0 44px 110px rgba(0, 0, 0, 0.72),
+        0 0 85px var(--portal-glow),
+        inset 0 0 0 1px rgba(245, 240, 232, 0.24);
+    }
+
+    .work-portal:focus-visible {
+      outline: 2px solid var(--portal-accent);
+      outline-offset: 4px;
+    }
+
+    .work-portal[data-work="particle"] {
+      --portal-accent: #ff3b1f;
+      --portal-glow: rgba(255, 59, 31, 0.22);
+    }
+
+    .work-portal[data-work="erosion"] {
+      --portal-accent: #d46a4e;
+      --portal-glow: rgba(212, 106, 78, 0.18);
+    }
+
+    .work-portal[data-work="aetheria"] {
+      --portal-accent: #ff6e38;
+      --portal-glow: rgba(255, 110, 56, 0.22);
+    }
+
+    /* Visual Media Layer with Smooth Parallax */
+    .portal-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .portal-photo {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      object-position: center;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.09);
+      filter: grayscale(0.48) contrast(1.1) brightness(0.66);
+      transition: transform 0.9s var(--ease-museum), filter 1.05s var(--ease-museum);
+      will-change: transform;
+    }
+
+    .work-portal.is-active .portal-photo {
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.02);
+      filter: grayscale(0.06) contrast(1.14) brightness(0.8);
+    }
+
+    .work-portal[data-work="aetheria"] .portal-photo {
+      object-position: center 40%;
+    }
+
+    .portal-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Sculptural lighting vignette */
+    .portal-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(55% 50% at var(--mx, 50%) var(--my, 35%), var(--portal-glow), transparent 60%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.08) 0%, rgba(6, 6, 8, 0.04) 44%, rgba(6, 6, 8, 0.7) 78%, rgba(5, 5, 7, 0.95) 100%);
+    }
+
+    /* Glowing top optical aperture slit on active monolith */
+    .portal-light-slit {
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1.5px;
+      z-index: 4;
+      background: linear-gradient(90deg, transparent, var(--portal-accent), transparent);
+      opacity: 0;
+      transform: scaleX(0.25);
+      transition: opacity 0.8s var(--ease-museum), transform 0.9s var(--ease-museum);
+    }
+
+    .work-portal.is-active .portal-light-slit {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* Top-right minimal sculptural action emblem only (no eyebrows/small text) */
+    .portal-corner {
+      position: absolute;
+      top: clamp(1.2rem, 2.2vw, 1.85rem);
+      right: clamp(1.2rem, 2.2vw, 1.85rem);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .cinnabar-seal {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(212, 106, 78, 0.72);
+      color: rgba(232, 132, 104, 0.95);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif-zh);
+      font-size: 0.88rem;
+      line-height: 1;
+      background: rgba(169, 80, 58, 0.16);
+      box-shadow: 0 0 24px rgba(169, 80, 58, 0.25);
+      transform: rotate(-3deg) scale(0.92);
+      opacity: 0.72;
+      transition: transform 0.75s var(--ease-museum), opacity 0.75s var(--ease-museum), background 0.75s var(--ease-museum), box-shadow 0.75s var(--ease-museum);
+    }
+
+    .work-portal.is-active .cinnabar-seal {
+      transform: rotate(0deg) scale(1.06);
+      opacity: 1;
+      background: rgba(186, 86, 60, 0.34);
+      box-shadow: 0 0 32px rgba(212, 106, 78, 0.42);
+    }
+
+    .portal-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 240, 232, 0.18);
+      background: rgba(6, 6, 8, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      color: rgba(245, 240, 232, 0.72);
+      transform: scale(0.9);
+      transition:
+        transform 0.7s var(--ease-museum),
+        border-color 0.7s var(--ease-museum),
+        background 0.7s var(--ease-museum),
+        color 0.7s var(--ease-museum),
+        box-shadow 0.7s var(--ease-museum);
+    }
+
+    .portal-arrow svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.7s var(--ease-museum);
+    }
+
+    .work-portal.is-active .portal-arrow {
+      border-color: var(--portal-accent);
+      background: var(--portal-accent);
+      color: #080707;
+      transform: scale(1.06);
+      box-shadow: 0 10px 30px var(--portal-glow);
+    }
+
+    .work-portal.is-active .portal-arrow svg {
+      transform: translate(1.5px, -1.5px);
+    }
+
+    /* Monumental Foreground Typography — Zero Subtitles, Zero Clutter */
+    .portal-body {
+      position: relative;
+      z-index: 4;
+      padding: clamp(1.55rem, 2.8vw, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .portal-title {
+      font-family: var(--font-serif-zh);
+      font-weight: 400;
+      font-size: clamp(2.35rem, 4.4vw, 4.45rem);
+      line-height: 1.04;
+      letter-spacing: 0.12em;
+      color: rgba(245, 240, 232, 0.62);
+      transform-origin: left bottom;
+      transform: scale(0.72);
+      transition:
+        transform 0.85s var(--ease-museum),
+        color 0.75s var(--ease-museum),
+        text-shadow 0.85s var(--ease-museum);
+      white-space: nowrap;
+    }
+
+    .work-portal[data-work="aetheria"] .portal-title {
+      font-family: var(--font-display-en);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 3.6vw, 3.7rem);
+      letter-spacing: 0.05em;
+      transform: scale(0.46);
+    }
+
+    html[data-lang="en"] .portal-title {
+      font-family: var(--font-serif-en);
+      font-weight: 400;
+      font-size: clamp(2.55rem, 4.8vw, 4.9rem);
+      letter-spacing: -0.015em;
+    }
+
+    html[data-lang="en"] .work-portal[data-work="aetheria"] .portal-title {
+      font-family: var(--font-display-en);
+      font-weight: 700;
+      font-size: clamp(1.95rem, 3.7vw, 3.85rem);
+      letter-spacing: 0.05em;
+      transform: scale(0.46);
+    }
+
+    .work-portal.is-active .portal-title,
+    html[data-lang="en"] .work-portal.is-active .portal-title {
+      color: var(--ink-bone);
+      transform: scale(1);
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .work-portal[data-work="aetheria"].is-active .portal-title {
+      letter-spacing: 0.08em;
+    }
+
+    /* Single poetic line revealed smoothly ONLY on active work */
+    .portal-line-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        grid-template-rows 0.8s var(--ease-museum),
+        opacity 0.7s var(--ease-museum),
+        transform 0.8s var(--ease-museum);
+    }
+
+    .work-portal.is-active .portal-line-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .portal-line-inner {
+      overflow: hidden;
+    }
+
+    .portal-line {
+      padding-top: 0.45rem;
+      font-family: var(--font-serif-zh);
+      font-weight: 300;
+      font-size: clamp(1rem, 1.2vw, 1.16rem);
+      line-height: 1.8;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      max-width: 30ch;
+    }
+
+    html[data-lang="en"] .portal-line {
+      font-family: var(--font-serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.18rem, 1.42vw, 1.38rem);
+      line-height: 1.45;
+      letter-spacing: 0.015em;
+      max-width: 34ch;
+    }
+
+    /* Centered minimalist optical focal indicator — zero footer text */
+    .gallery-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 20px;
+    }
+
+    .stage-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .stage-dot {
+      appearance: none;
+      border: 0;
+      background: rgba(245, 240, 232, 0.2);
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.6s var(--ease-museum), background 0.6s var(--ease-museum), box-shadow 0.6s var(--ease-museum);
+    }
+
+    .stage-dot.is-active {
+      width: 58px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent-soft);
+    }
+
+    .stage-dot:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Optical Magnetic Cursor — auto-hides over buttons so controls stay crystal clear */
+    .optical-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      pointer-events: none;
+      transform: translate3d(-100px, -100px, 0);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .optical-cursor.is-visible {
+      opacity: 1;
+    }
+
+    .optical-cursor.is-hidden {
+      opacity: 0;
+    }
+
+    .cursor-ring {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 240, 232, 0.36);
+      background: rgba(6, 6, 8, 0.12);
+      display: grid;
+      place-items: center;
+      transition:
+        width 0.42s var(--ease-museum),
+        height 0.42s var(--ease-museum),
+        margin 0.42s var(--ease-museum),
+        border-color 0.42s var(--ease-museum),
+        background 0.42s var(--ease-museum),
+        box-shadow 0.42s var(--ease-museum);
+    }
+
+    .cursor-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: #ffffff;
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.84);
+      transition: opacity 0.28s ease, transform 0.35s var(--ease-museum);
+    }
+
+    .optical-cursor.is-portal .cursor-ring {
+      width: 84px;
+      height: 36px;
+      margin: -18px 0 0 -42px;
+      border-color: var(--accent);
+      background: rgba(8, 8, 10, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px var(--accent-soft);
+    }
+
+    .optical-cursor.is-portal .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes monolithRise {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(0.985);
+      }
+    }
+
+    @keyframes monolithRiseActive {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .work-portal {
+      animation: monolithRise 1s var(--ease-museum) both;
+    }
+    .work-portal.is-active {
+      animation: monolithRiseActive 1s var(--ease-museum) both;
+    }
+    .work-portal:nth-child(2) { animation-delay: 0.08s; }
+    .work-portal:nth-child(3) { animation-delay: 0.16s; }
+
+    @media (max-width: 960px) {
+      .triptych-stage {
+        flex-direction: column;
+        min-height: auto;
+        gap: 1.1rem;
+      }
+
+      .work-portal,
+      .work-portal.is-active {
+        flex: none;
+        min-height: 310px;
+        transform: none;
+        filter: none;
+      }
+
+      .work-portal .portal-title {
+        transform: scale(1);
+        color: var(--ink-bone);
+      }
+
+      .work-portal .portal-line-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: none;
+      }
+
+      .optical-cursor {
+        display: none;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .optical-cursor {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientStage" aria-hidden="true"></canvas>
+  <div class="atmosphere-wash" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div class="optical-cursor" id="opticalCursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <span class="cursor-label" data-i18n="cursorEnter">進入 ↗</span>
+    </div>
+  </div>
+
+  <div class="gallery-shell">
+    <header class="top-bar">
+      <div class="brand-mark">
+        <span class="aperture-ring" aria-hidden="true"></span>
+        <span class="brand-title" data-i18n="exhibitionTitle">光、塵與建築</span>
+      </div>
+
+      <div class="top-controls">
+        <button class="pill-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="切換環境聲">
+          <span class="sound-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span data-i18n="soundLabel">聲</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="語言切換">
+          <button class="lang-opt is-current" type="button" data-set-lang="zh" aria-pressed="true">中</button>
+          <button class="lang-opt" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="triptych-stage" id="triptychStage" aria-label="互動藝術作品展示">
+      <!-- 1. 粒子 -->
+      <a class="work-portal is-active" href="./particle.html" data-work="particle" aria-label="進入 粒子 · PARTICLE">
+        <div class="portal-media">
+          <img
+            class="portal-photo"
+            src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=85"
+            alt="深空星雲"
+            loading="eager"
+          />
+          <canvas class="portal-canvas" id="canvasParticle" aria-hidden="true"></canvas>
+        </div>
+        <div class="portal-veil" aria-hidden="true"></div>
+        <div class="portal-light-slit" aria-hidden="true"></div>
+
+        <div class="portal-corner">
+          <span class="portal-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="portal-body">
+          <h2 class="portal-title" data-i18n="particleTitle">粒子</h2>
+          <div class="portal-line-wrap">
+            <div class="portal-line-inner">
+              <p class="portal-line" data-i18n="particleDesc">十二萬顆星塵隨聲與影聚散。</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. 風化 -->
+      <a class="work-portal" href="./erosion.html" data-work="erosion" aria-label="進入 風化 · Erosion">
+        <div class="portal-media">
+          <canvas class="portal-canvas" id="canvasErosion" aria-hidden="true"></canvas>
+        </div>
+        <div class="portal-veil" aria-hidden="true"></div>
+        <div class="portal-light-slit" aria-hidden="true"></div>
+
+        <div class="portal-corner">
+          <span class="cinnabar-seal" aria-hidden="true">風</span>
+        </div>
+
+        <div class="portal-body">
+          <h2 class="portal-title" data-i18n="erosionTitle">風化</h2>
+          <div class="portal-line-wrap">
+            <div class="portal-line-inner">
+              <p class="portal-line" data-i18n="erosionDesc">萬物在風沙水石間歸於微塵。</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. AETHERIA -->
+      <a class="work-portal" href="./aetheria.html" data-work="aetheria" aria-label="進入 AETHERIA 2026">
+        <div class="portal-media">
+          <img
+            class="portal-photo"
+            src="https://images.unsplash.com/photo-1553483471-f93ddc7989d1?auto=format&fit=crop&w=1600&q=85"
+            alt="雕塑感建築空間"
+            loading="eager"
+          />
+          <canvas class="portal-canvas" id="canvasAetheria" aria-hidden="true"></canvas>
+        </div>
+        <div class="portal-veil" aria-hidden="true"></div>
+        <div class="portal-light-slit" aria-hidden="true"></div>
+
+        <div class="portal-corner">
+          <span class="portal-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="portal-body">
+          <h2 class="portal-title">AETHERIA</h2>
+          <div class="portal-line-wrap">
+            <div class="portal-line-inner">
+              <p class="portal-line" data-i18n="aetheriaDesc">以焦散光場與色溫重塑建築空間。</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </main>
+
+    <footer class="gallery-foot">
+      <div class="stage-dots" role="tablist" aria-label="焦點作品切換">
+        <button class="stage-dot is-active" type="button" data-focus-work="particle" aria-label="聚焦 粒子"></button>
+        <button class="stage-dot" type="button" data-focus-work="erosion" aria-label="聚焦 風化"></button>
+        <button class="stage-dot" type="button" data-focus-work="aetheria" aria-label="聚焦 AETHERIA"></button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const portals = Array.from(document.querySelectorAll('.work-portal'));
+      const dots = Array.from(document.querySelectorAll('.stage-dot'));
+      const worksOrder = ['particle', 'erosion', 'aetheria'];
+      let activeWork = 'particle';
+
+      /* ========================
+         Bilingual Copy (Ultra-Clean, Zero Clutter)
+      ======================== */
+      const i18n = {
+        zh: {
+          pageTitle: '光、塵與建築',
+          exhibitionTitle: '光、塵與建築',
+          soundLabel: '聲',
+          cursorEnter: '進入 ↗',
+          particleTitle: '粒子',
+          particleDesc: '十二萬顆星塵隨聲與影聚散。',
+          erosionTitle: '風化',
+          erosionDesc: '萬物在風沙水石間歸於微塵。',
+          aetheriaDesc: '以焦散光場與色溫重塑建築空間。'
+        },
+        en: {
+          pageTitle: 'Light, Dust & Space',
+          exhibitionTitle: 'Light, Dust & Space',
+          soundLabel: 'SOUND',
+          cursorEnter: 'ENTER ↗',
+          particleTitle: 'Particle',
+          particleDesc: '120,000 stardust particles shaped by sound and touch.',
+          erosionTitle: 'Erosion',
+          erosionDesc: 'Everything weathers back into ink and dust.',
+          aetheriaDesc: 'Architecture reshaped by caustics and spectrum.'
+        }
+      };
+
+      const langButtons = Array.from(document.querySelectorAll('[data-set-lang]'));
+
+      function setLang(lang) {
+        const dict = i18n[lang] || i18n.zh;
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant');
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        langButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-set-lang') === lang;
+          btn.classList.toggle('is-current', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setLang(btn.getAttribute('data-set-lang')));
+      });
+
+      /* ========================
+         Active Work Focus + Smooth Parallax
+      ======================== */
+      function setActiveWork(work) {
+        if (!worksOrder.includes(work) || activeWork === work) return;
+        activeWork = work;
+        root.setAttribute('data-active', work);
+
+        portals.forEach((p) => {
+          const isMatch = p.dataset.work === work;
+          p.classList.toggle('is-active', isMatch);
+          if (!isMatch) {
+            p.style.setProperty('--px', '0px');
+            p.style.setProperty('--py', '0px');
+          }
+        });
+        dots.forEach((d) => {
+          d.classList.toggle('is-active', d.dataset.focusWork === work);
+        });
+        updateAudioHarmony(work);
+      }
+
+      portals.forEach((portal) => {
+        portal.addEventListener('pointerenter', () => setActiveWork(portal.dataset.work));
+        portal.addEventListener('focus', () => setActiveWork(portal.dataset.work));
+
+        portal.addEventListener('pointermove', (e) => {
+          const rect = portal.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / (rect.width || 1);
+          const ny = (e.clientY - rect.top) / (rect.height || 1);
+          portal.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
+          portal.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+          portal.style.setProperty('--px', ((0.5 - nx) * 26).toFixed(1) + 'px');
+          portal.style.setProperty('--py', ((0.5 - ny) * 22).toFixed(1) + 'px');
+        });
+
+        portal.addEventListener('pointerleave', () => {
+          portal.style.setProperty('--px', '0px');
+          portal.style.setProperty('--py', '0px');
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => setActiveWork(dot.dataset.focusWork));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          setActiveWork(worksOrder[(worksOrder.indexOf(activeWork) + 1) % worksOrder.length]);
+        } else if (e.key === 'ArrowLeft') {
+          setActiveWork(worksOrder[(worksOrder.indexOf(activeWork) + worksOrder.length - 1) % worksOrder.length]);
+        }
+      });
+
+      /* ========================
+         Optical Cursor (Auto-hides over UI buttons)
+      ======================== */
+      const cursorEl = document.getElementById('opticalCursor');
+      const pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, tx: -100, ty: -100, active: false };
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        if (!pointer.active && e.pointerType === 'mouse') {
+          pointer.active = true;
+          pointer.tx = e.clientX;
+          pointer.ty = e.clientY;
+          cursorEl.classList.add('is-visible');
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => cursorEl.classList.remove('is-visible'));
+
+      portals.forEach((p) => {
+        p.addEventListener('pointerenter', () => cursorEl.classList.add('is-portal'));
+        p.addEventListener('pointerleave', () => cursorEl.classList.remove('is-portal'));
+      });
+
+      document.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('pointerenter', () => cursorEl.classList.add('is-hidden'));
+        btn.addEventListener('pointerleave', () => cursorEl.classList.remove('is-hidden'));
+      });
+
+      /* ========================
+         Web Audio Ambient Harmonic Drone
+      ======================== */
+      const soundBtn = document.getElementById('soundToggle');
+      let audioCtx = null;
+      let masterGain = null;
+      let oscNodes = [];
+      let audioEnabled = false;
+
+      const workChords = {
+        particle: [65.41, 130.81, 196.00, 293.66],
+        erosion: [73.42, 146.83, 220.00, 329.63],
+        aetheria: [92.50, 185.00, 277.18, 415.30]
+      };
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 540;
+        filter.Q.value = 0.8;
+
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        const freqs = workChords[activeWork];
+        oscNodes = freqs.map((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = f;
+          g.gain.value = idx === 0 ? 0.24 : 0.08 / idx;
+          osc.connect(g);
+          g.connect(filter);
+          osc.start();
+          return osc;
+        });
+      }
+
+      function updateAudioHarmony(work) {
+        if (!audioCtx || !oscNodes.length) return;
+        const now = audioCtx.currentTime;
+        const freqs = workChords[work] || workChords.particle;
+        oscNodes.forEach((osc, i) => {
+          osc.frequency.cancelScheduledValues(now);
+          osc.frequency.exponentialRampToValueAtTime(freqs[i], now + 1.35);
+        });
+      }
+
+      soundBtn.addEventListener('click', () => {
+        initAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        audioEnabled = !audioEnabled;
+        soundBtn.setAttribute('aria-pressed', String(audioEnabled));
+
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(audioEnabled ? 0.14 : 0.0001, now, 0.35);
+      });
+
+      /* ========================
+         Canvas 0: Full-Bleed Ambient Morphing Field
+      ======================== */
+      const ambientCanvas = document.getElementById('ambientStage');
+      const ambientCtx = ambientCanvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const ambientMotes = Array.from({ length: 120 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00042,
+        vy: (Math.random() - 0.5) * 0.00042,
+        size: 0.7 + Math.random() * 2.0,
+        phase: Math.random() * Math.PI * 2,
+        warm: i % 4 === 0
+      }));
+
+      /* ========================
+         Canvas 1: Particle Portal — High-Energy Luminous 3D Stardust Vortex
+      ======================== */
+      const cParticle = document.getElementById('canvasParticle');
+      const ctxP = cParticle.getContext('2d');
+      const pStars = Array.from({ length: 520 }, (_, i) => {
+        const arm = i % 3;
+        const dist = Math.pow(Math.random(), 0.72);
+        return {
+          u: (arm * (Math.PI * 2) / 3) + dist * 4.2 + (Math.random() - 0.5) * 0.9,
+          v: Math.random() * Math.PI * 2,
+          dist,
+          rMinor: 0.14 + Math.random() * 0.28,
+          speed: (0.2 + Math.random() * 0.34) * (i % 5 === 0 ? -1 : 1),
+          size: 0.75 + Math.random() * 2.2,
+          accent: i % 6 === 0,
+          cyan: i % 13 === 0,
+          alpha: 0.35 + Math.random() * 0.65
+        };
+      });
+
+      /* ========================
+         Canvas 2: Erosion Portal — Poetic Sumi Ink Mountains, Lunar Glow & Wind-Swept Dust
+      ======================== */
+      const cErosion = document.getElementById('canvasErosion');
+      const ctxE = cErosion.getContext('2d');
+      const eDust = Array.from({ length: 240 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: 0.00032 + Math.random() * 0.0011,
+        vy: 0.00014 + Math.random() * 0.0005,
+        r: 0.55 + Math.random() * 1.85,
+        alpha: 0.16 + Math.random() * 0.58,
+        phase: Math.random() * Math.PI * 2,
+        cinnabar: i % 9 === 0
+      }));
+
+      /* ========================
+         Canvas 3: AETHERIA Portal — Cursor-Steered Prismatic Caustic Beams & Turrell Oculus
+      ======================== */
+      const cAetheria = document.getElementById('canvasAetheria');
+      const ctxA = cAetheria.getContext('2d');
+
+      function resizeAllCanvases() {
+        ambientCanvas.width = Math.floor(window.innerWidth * dpr);
+        ambientCanvas.height = Math.floor(window.innerHeight * dpr);
+
+        [cParticle, cErosion, cAetheria].forEach((canvas) => {
+          const rect = canvas.getBoundingClientRect();
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        });
+      }
+
+      resizeAllCanvases();
+      window.addEventListener('resize', resizeAllCanvases);
+      const ro = new ResizeObserver(resizeAllCanvases);
+      portals.forEach((p) => ro.observe(p));
+
+      function drawAmbient(t) {
+        const w = ambientCanvas.width;
+        const h = ambientCanvas.height;
+        ambientCtx.clearRect(0, 0, w, h);
+
+        const px = pointer.x * dpr;
+        const py = pointer.y * dpr;
+
+        for (let i = 0; i < ambientMotes.length; i++) {
+          const m = ambientMotes[i];
+          if (activeWork === 'erosion') {
+            m.x += 0.00034 + Math.sin(t * 0.45 + m.phase) * 0.00012;
+            m.y += 0.00014;
+          } else if (activeWork === 'aetheria') {
+            m.x += Math.sin(t * 0.4 + m.phase) * 0.0002;
+            m.y -= 0.00024;
+          } else {
+            m.x += m.vx;
+            m.y += m.vy;
+          }
+
+          if (m.x > 1.03) m.x = -0.03;
+          if (m.x < -0.03) m.x = 1.03;
+          if (m.y > 1.03) m.y = -0.03;
+          if (m.y < -0.03) m.y = 1.03;
+
+          const x = m.x * w;
+          const y = m.y * h;
+          const dx = x - px;
+          const dy = y - py;
+          const dist = Math.hypot(dx, dy);
+          const pull = dist < 260 * dpr ? (1 - dist / (260 * dpr)) * 24 * dpr : 0;
+          const rx = x + (dx / (dist || 1)) * pull;
+          const ry = y + (dy / (dist || 1)) * pull;
+
+          let color = 'rgba(245, 240, 232, 0.22)';
+          if (m.warm) {
+            if (activeWork === 'particle') color = 'rgba(255, 68, 36, 0.56)';
+            else if (activeWork === 'erosion') color = 'rgba(212, 106, 78, 0.48)';
+            else color = 'rgba(132, 226, 242, 0.5)';
+          }
+
+          ambientCtx.fillStyle = color;
+          ambientCtx.beginPath();
+          ambientCtx.arc(rx, ry, m.size * dpr, 0, Math.PI * 2);
+          ambientCtx.fill();
+        }
+      }
+
+      function drawParticlePortal(t) {
+        const w = cParticle.width;
+        const h = cParticle.height;
+        ctxP.clearRect(0, 0, w, h);
+
+        const active = activeWork === 'particle' ? 1 : 0.36;
+        const cx = w * 0.5;
+        const cy = h * 0.42;
+        const scale = Math.min(w, h) * 0.46;
+
+        const rect = cParticle.getBoundingClientRect();
+        const mx = Math.max(-0.6, Math.min(0.6, (pointer.x - rect.left) / (rect.width || 1) - 0.5));
+        const my = Math.max(-0.6, Math.min(0.6, (pointer.y - rect.top) / (rect.height || 1) - 0.5));
+        const tiltX = 0.86 + my * 0.42 * active;
+        const tiltY = t * 0.24 + mx * 0.58 * active;
+
+        const cosX = Math.cos(tiltX);
+        const sinX = Math.sin(tiltX);
+        const cosY = Math.cos(tiltY);
+        const sinY = Math.sin(tiltY);
+
+        ctxP.save();
+        ctxP.globalCompositeOperation = 'lighter';
+
+        // Subtle glowing vermilion stardust core bloom
+        const coreGlow = ctxP.createRadialGradient(cx, cy, 0, cx, cy, scale * 0.85);
+        coreGlow.addColorStop(0, `rgba(255, 76, 40, ${(0.22 * active).toFixed(3)})`);
+        coreGlow.addColorStop(0.45, `rgba(110, 146, 255, ${(0.08 * active).toFixed(3)})`);
+        coreGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctxP.fillStyle = coreGlow;
+        ctxP.fillRect(0, 0, w, h);
+
+        // Morphing blend between torus and spiral nebula over time
+        const morph = 0.5 + 0.5 * Math.sin(t * 0.42);
+
+        for (let i = 0; i < pStars.length; i++) {
+          const s = pStars[i];
+          const u = s.u + t * s.speed * 0.46;
+          const v = s.v + t * 0.22;
+
+          // Torus coordinates
+          const R = 0.74;
+          const tx = (R + s.rMinor * Math.cos(v)) * Math.cos(u);
+          const ty = (R + s.rMinor * Math.cos(v)) * Math.sin(u);
+          const tz = s.rMinor * Math.sin(v);
+
+          // Galaxy spiral coordinates
+          const gr = 0.15 + s.dist * 1.05;
+          const ga = s.u + t * (0.45 - s.dist * 0.25);
+          const gx = Math.cos(ga) * gr;
+          const gy = Math.sin(ga) * gr * 0.65;
+          const gz = Math.sin(v * 2 + t) * 0.14 * (1 - s.dist * 0.5);
+
+          const x0 = tx * (1 - morph) + gx * morph;
+          const y0 = ty * (1 - morph) + gy * morph;
+          const z0 = tz * (1 - morph) + gz * morph;
+
+          const x1 = x0 * cosY - z0 * sinY;
+          const z1 = x0 * sinY + z0 * cosY;
+          const y2 = y0 * cosX - z1 * sinX;
+          const z2 = y0 * sinX + z1 * cosX;
+
+          const persp = 1.9 / (2.5 - z2);
+          const sx = cx + x1 * scale * persp;
+          const sy = cy + y2 * scale * persp;
+          const rad = Math.max(0.55, s.size * persp * dpr * 0.85);
+          const alpha = s.alpha * Math.min(1, 0.35 + (z2 + 1) * 0.45) * (0.55 + 0.55 * active);
+
+          if (s.accent) ctxP.fillStyle = `rgba(255, 76, 40, ${Math.min(1, alpha).toFixed(3)})`;
+          else if (s.cyan) ctxP.fillStyle = `rgba(148, 214, 255, ${(alpha * 0.85).toFixed(3)})`;
+          else ctxP.fillStyle = `rgba(248, 242, 234, ${(alpha * 0.86).toFixed(3)})`;
+
+          ctxP.beginPath();
+          ctxP.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctxP.fill();
+        }
+        ctxP.restore();
+      }
+
+      function drawErosionPortal(t) {
+        const w = cErosion.width;
+        const h = cErosion.height;
+        const active = activeWork === 'erosion' ? 1 : 0.45;
+
+        const rect = cErosion.getBoundingClientRect();
+        const mx = Math.max(-0.5, Math.min(0.5, (pointer.x - rect.left) / (rect.width || 1) - 0.5));
+        const my = Math.max(-0.5, Math.min(0.5, (pointer.y - rect.top) / (rect.height || 1) - 0.5));
+
+        // Nocturnal sumi-ink & aged xuan-paper gradient
+        const bg = ctxE.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#161412');
+        bg.addColorStop(0.52, '#0e0c0a');
+        bg.addColorStop(1, '#080706');
+        ctxE.fillStyle = bg;
+        ctxE.fillRect(0, 0, w, h);
+
+        // Soft xuan-paper ink wash mist
+        const mist = ctxE.createRadialGradient(w * 0.48, h * 0.58, 0, w * 0.48, h * 0.58, Math.max(w, h) * 0.55);
+        mist.addColorStop(0, `rgba(232, 218, 192, ${(0.09 * active).toFixed(3)})`);
+        mist.addColorStop(0.55, `rgba(180, 86, 60, ${(0.05 * active).toFixed(3)})`);
+        mist.addColorStop(1, 'rgba(10, 9, 8, 0)');
+        ctxE.fillStyle = mist;
+        ctxE.fillRect(0, 0, w, h);
+
+        // Luminous waxing crescent moon with breathing halo
+        const moonX = w * 0.62 + mx * w * 0.04 * active;
+        const moonY = h * 0.25 + my * h * 0.03 * active;
+        const moonR = Math.min(w, h) * 0.095;
+        const breath = 1 + Math.sin(t * 0.9) * 0.04;
+
+        const halo = ctxE.createRadialGradient(moonX, moonY, moonR * 0.25, moonX, moonY, moonR * 4.4 * breath);
+        halo.addColorStop(0, `rgba(242, 232, 206, ${(0.24 * active).toFixed(3)})`);
+        halo.addColorStop(0.4, `rgba(208, 104, 76, ${(0.1 * active).toFixed(3)})`);
+        halo.addColorStop(1, 'rgba(12, 11, 10, 0)');
+        ctxE.fillStyle = halo;
+        ctxE.fillRect(0, 0, w, h);
+
+        ctxE.save();
+        ctxE.beginPath();
+        ctxE.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctxE.fillStyle = 'rgba(244, 236, 218, 0.92)';
+        ctxE.fill();
+
+        ctxE.beginPath();
+        ctxE.arc(moonX - moonR * 0.34, moonY - moonR * 0.08, moonR * 0.96, 0, Math.PI * 2);
+        ctxE.fillStyle = '#12100e';
+        ctxE.fill();
+        ctxE.restore();
+
+        // Layered drifting sumi-ink mountain & desert ridges
+        const layers = [
+          { yBase: 0.52, amp: 0.08, freq: 2.1, speed: 0.14, fill: 'rgba(235, 224, 202, 0.065)', rim: 'rgba(242, 232, 210, 0.22)' },
+          { yBase: 0.61, amp: 0.062, freq: 3.0, speed: -0.1, fill: 'rgba(235, 224, 202, 0.1)', rim: 'rgba(214, 110, 82, 0.28)' },
+          { yBase: 0.7, amp: 0.048, freq: 3.9, speed: 0.08, fill: 'rgba(14, 13, 12, 0.9)', rim: 'rgba(242, 232, 210, 0.18)' }
+        ];
+
+        layers.forEach((layer, idx) => {
+          const shift = mx * w * (0.025 * (idx + 1)) * active;
+          ctxE.beginPath();
+          ctxE.moveTo(0, h);
+          const steps = 48;
+          for (let i = 0; i <= steps; i++) {
+            const p = i / steps;
+            const x = p * w;
+            const ridge =
+              Math.sin(p * Math.PI * layer.freq + t * layer.speed + idx * 1.9 + shift * 0.004) * h * layer.amp +
+              Math.cos(p * Math.PI * (layer.freq * 1.75) - t * 0.06) * h * (layer.amp * 0.38);
+            ctxE.lineTo(x, h * layer.yBase + ridge);
+          }
+          ctxE.lineTo(w, h);
+          ctxE.closePath();
+          ctxE.fillStyle = layer.fill;
+          ctxE.fill();
+
+          ctxE.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const p = i / steps;
+            const x = p * w;
+            const ridge =
+              Math.sin(p * Math.PI * layer.freq + t * layer.speed + idx * 1.9 + shift * 0.004) * h * layer.amp +
+              Math.cos(p * Math.PI * (layer.freq * 1.75) - t * 0.06) * h * (layer.amp * 0.38);
+            if (i === 0) ctxE.moveTo(x, h * layer.yBase + ridge);
+            else ctxE.lineTo(x, h * layer.yBase + ridge);
+          }
+          ctxE.strokeStyle = layer.rim;
+          ctxE.lineWidth = (1.1 + idx * 0.2) * dpr;
+          ctxE.stroke();
+        });
+
+        // Wind-swept xuan-paper & cinnabar micro-dust
+        const windBoost = activeWork === 'erosion' ? 1.85 + mx * 0.9 : 0.72;
+        for (let i = 0; i < eDust.length; i++) {
+          const d = eDust[i];
+          d.x += d.vx * windBoost;
+          d.y += d.vy * 0.55 + Math.sin(t * 0.85 + d.phase) * 0.0003;
+          if (d.x > 1.04) { d.x = -0.04; d.y = Math.random(); }
+          if (d.x < -0.04) { d.x = 1.04; d.y = Math.random(); }
+          if (d.y > 1.04) d.y = -0.02;
+
+          ctxE.fillStyle = d.cinnabar
+            ? `rgba(218, 106, 78, ${(d.alpha * 0.95).toFixed(3)})`
+            : `rgba(242, 234, 218, ${(d.alpha * 0.9).toFixed(3)})`;
+          ctxE.beginPath();
+          ctxE.arc(d.x * w, d.y * h, d.r * dpr, 0, Math.PI * 2);
+          ctxE.fill();
+        }
+      }
+
+      function drawAetheriaPortal(t) {
+        const w = cAetheria.width;
+        const h = cAetheria.height;
+        ctxA.clearRect(0, 0, w, h);
+
+        const active = activeWork === 'aetheria' ? 1 : 0.34;
+        const rect = cAetheria.getBoundingClientRect();
+        const mx = Math.max(-0.5, Math.min(0.5, (pointer.x - rect.left) / (rect.width || 1) - 0.5));
+        const my = Math.max(-0.5, Math.min(0.5, (pointer.y - rect.top) / (rect.height || 1) - 0.5));
+
+        ctxA.save();
+        ctxA.globalCompositeOperation = 'screen';
+
+        // Volumetric architectural light-caustic shafts responding to pointer angle
+        for (let i = 0; i < 5; i++) {
+          const drift = Math.sin(t * (0.34 + i * 0.08) + i * 1.35) * w * 0.16 + mx * w * 0.22 * active;
+          const x0 = w * (0.1 + i * 0.2) + drift;
+          const beamW = w * (0.09 + (i % 2) * 0.075);
+
+          const grad = ctxA.createLinearGradient(x0, 0, x0 + w * 0.24, h);
+          if (i % 2 === 0) {
+            grad.addColorStop(0, `rgba(255, 114, 56, ${(0.32 * active).toFixed(3)})`);
+            grad.addColorStop(0.5, `rgba(234, 186, 122, ${(0.14 * active).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(255, 114, 56, 0)');
+          } else {
+            grad.addColorStop(0, `rgba(132, 226, 242, ${(0.24 * active).toFixed(3)})`);
+            grad.addColorStop(0.52, `rgba(245, 240, 232, ${(0.1 * active).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(132, 226, 242, 0)');
+          }
+
+          ctxA.fillStyle = grad;
+          ctxA.beginPath();
+          ctxA.moveTo(x0, 0);
+          ctxA.lineTo(x0 + beamW, 0);
+          ctxA.lineTo(x0 + beamW + w * 0.28, h);
+          ctxA.lineTo(x0 + w * 0.28, h);
+          ctxA.closePath();
+          ctxA.fill();
+        }
+
+        // Luminous Turrell optical aperture ring with specular pulse
+        const cx = w * 0.5 + mx * w * 0.08 * active;
+        const cy = h * 0.36 + my * h * 0.07 * active;
+        const r = Math.min(w, h) * 0.23;
+        const pulse = 1 + Math.sin(t * 0.95) * 0.035;
+
+        const ringGlow = ctxA.createRadialGradient(cx, cy, r * 0.72, cx, cy, r * 1.45);
+        ringGlow.addColorStop(0, 'rgba(255, 110, 56, 0)');
+        ringGlow.addColorStop(0.55, `rgba(255, 128, 72, ${(0.16 * active).toFixed(3)})`);
+        ringGlow.addColorStop(1, 'rgba(132, 226, 242, 0)');
+        ctxA.fillStyle = ringGlow;
+        ctxA.beginPath();
+        ctxA.arc(cx, cy, r * 1.45, 0, Math.PI * 2);
+        ctxA.fill();
+
+        ctxA.strokeStyle = `rgba(245, 240, 232, ${(0.34 * active).toFixed(3)})`;
+        ctxA.lineWidth = 1.2 * dpr;
+        ctxA.beginPath();
+        ctxA.arc(cx, cy, r * pulse, 0, Math.PI * 2);
+        ctxA.stroke();
+
+        ctxA.restore();
+      }
+
+      function render(now) {
+        const t = now * 0.001;
+
+        if (pointer.active) {
+          pointer.tx += (pointer.x - pointer.tx) * 0.16;
+          pointer.ty += (pointer.y - pointer.ty) * 0.16;
+          cursorEl.style.transform = `translate3d(${pointer.tx.toFixed(1)}px, ${pointer.ty.toFixed(1)}px, 0)`;
+        }
+
+        drawAmbient(t);
+        drawParticlePortal(t);
+        drawErosionPortal(t);
+        drawAetheriaPortal(t);
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
